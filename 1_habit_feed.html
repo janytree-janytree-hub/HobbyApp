@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002018",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#00522d",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#76c893",
+                        "inverse-primary": "#85d8a2",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#75d8bb",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#126c40",
+                        "on-primary-fixed": "#00210f",
+                        "tertiary": "#8e4e14",
+                        "on-secondary-fixed-variant": "#005140",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#006b56",
+                        "surface-container-high": "#dce9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-container": "#00532e",
+                        "primary": "#126c40",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary-container": "#f7a463",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#713900",
+                        "primary-fixed": "#a1f5bc",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#3f4941",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#6f3800",
+                        "background": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-container": "#92f5d6",
+                        "outline": "#6f7a70",
+                        "on-tertiary-fixed": "#2f1400",
+                        "tertiary-fixed-dim": "#ffb780",
+                        "primary-fixed-dim": "#85d8a2",
+                        "tertiary-fixed": "#ffdcc4",
+                        "secondary-fixed": "#92f5d6",
+                        "on-secondary-container": "#00725b",
+                        "outline-variant": "#bfc9be",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base-unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "auto",
+                        "gutter": "24px",
+                        "max-width-content": "800px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background flex justify-between items-center px-margin-mobile py-4 max-w-max-width-content mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a friendly young man with a warm smile. The background is a soft, out-of-focus light gray gradient that matches a modern minimalist UI. The lighting is bright and even, highlighting healthy skin tones and a sense of approachable optimism, perfectly fitting a nurturing habit-building app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv2dXRw54KQcklTbRxULiGbUuiBuWp8Z7nnNaQfm61B5YRA0MUMEXm4utU83W7gjS35Is2i_ZNruJh-egyX9-3FgrF82wMPx5Ib4dHWq7v7DYhzQ3vBLk8xpeyw4blBTW8uIpUK07ZgptzYPNuD4G_DeQfiwDF8LrieKsXEl_RX1Z-A1n_79vbWZTyoOYQgN7oXyWWFf8DIaqBWNxby10rX8-dc0vJju3H9ZEQK-UeOotaJiXfKHOySivcohzpB74F_EbjiIhrWEqj">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">MicroHabit</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-transform duration-200 scale-98">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="max-w-max-width-content mx-auto px-margin-mobile pb-32">
+<!-- Feed Greeting -->
+<section class="mt-4 mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">작은 승리 피드</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">커뮤니티의 부담 없는 축하 소식들입니다.</p>
+</section>
+<!-- Bento Feed Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Post 1: Success Card -->
+<article class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_20px_40px_rgba(15,23,42,0.04)] border border-surface-container flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alex R.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">2 mins ago</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]" data-icon="exercise">exercise</span>
+<span class="font-label-sm text-label-sm">신체 및 운동</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">방금 양치하고 <span class="font-bold text-primary">팔굽혀펴기 1개</span>를 했어요!</p>
+</div>
+<div class="flex items-center gap-4 mt-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container hover:opacity-80 transition-all scale-95">
+<span class="material-symbols-outlined text-[20px] filled-icon" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-md text-label-md">응원하기</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-all scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="tips_and_updates">tips_and_updates</span>
+<span class="font-label-md text-label-md">작은 팁</span>
+</button>
+</div>
+</article>
+<!-- Post 2: Visual Card -->
+<article class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-[0_20px_40px_rgba(15,23,42,0.04)] border border-surface-container flex flex-col">
+<div class="aspect-video relative overflow-hidden bg-surface-container-high">
+<img alt="Morning Yoga" class="w-full h-full object-cover" data-alt="A serene, minimalist scene of a wooden yoga block and a glass of water on a pale linen rug. The lighting is early morning soft, casting gentle shadows in a bright, airy room with neutral tones. The composition is calm and focused, embodying the 'small win' of starting a daily stretch routine in a nurturing and optimistic home environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9mj5q3kCOdhK5mKYy52nLgmMzltH7i_YrQlJD9Cixqa_H9v7jE3cNvNqx5NgIBUj4E1NBEQAq_A-dUIWbg-i8_kXlsAXcfK0mcNV6NZXPay1z4sHO9Ev5mCR-YGwxA77UhK0tyjgqR_vym3mxoEVVIGSYq9rNWDUU5e7oGr4CSTHHSvTLe5uMYJfyFyWRsjNH7JZOpvOn6UHka4QsisRyWVSxOwkqPzcAG56bn65XDPd3xhLRIIKJzEGOTmLF1QbcRqii_b-5Yb-V">
+<div class="absolute top-4 left-4">
+<div class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="self_improvement">self_improvement</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">마음챙김</span>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-sm" data-icon="eco">eco</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Maya L.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">15 mins ago</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-6">이메일을 확인하기 전에 <span class="font-bold text-tertiary">심호흡을 3번</span> 했어요. 마음이 차분해지네요.</p>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4"><span class="material-symbols-outlined filled-icon" data-icon="favorite" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 응원 12개</button>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<button class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md hover:underline underline-offset-4"><span class="material-symbols-outlined" data-icon="comment">comment</span> 팁 3개</button>
+</div>
+</div>
+</article>
+<!-- Post 3: Small Text Achievement -->
+<article class="bg-surface-container-low rounded-lg p-6 flex flex-col justify-between border border-primary-container/20">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Jordan T.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">1 hour ago</p>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">오늘 일기에 <span class="text-primary font-bold italic">딱 한 문장</span>을 썼어요. 가장 힘든 고비를 넘겼네요!</p>
+</div>
+<div class="flex items-center justify-between mt-8 pt-4 border-t border-outline-variant/20">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-low overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="Close-up of a smiling face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ3lV9D7L_QqVd73U9h_BZRAGu38FFBrqYMqToez0Os1r9o_5ZrO1Uz8ees4Fs3YbK_-sft1TYy5-_E9PmXanL8qZdWWXD-0kGk3dEsNuyJL30SpMbnnZgFhQLGBh38PAJ3tWybG-UaZON5SGyblmU2YJ33RUUsXI0LncMLUWLaFZOhEX-KyrTL8W2PaJ8q5K-oUiTH8q2uuYToHF3AQkQD-hEFiDkO1J7ITmkLE3fU7ZNZOdduDdPIHpCT2yLPyvntEBLwBa7ehCE">
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-low bg-secondary-container flex items-center justify-center text-[8px] font-bold">
+                            +4
+                        </div>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1"><span class="material-symbols-outlined" data-icon="add">add</span> 응원하기</button>
+</div>
+</article>
+<!-- Community Tip Card -->
+<article class="bg-primary-container text-on-primary-container rounded-lg p-6 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-9xl" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md">커뮤니티 팁</h3>
+</div>
+<p class="font-body-md text-body-md leading-relaxed">"팔굽혀펴기 1개 습관을 시작했을 때, 커피를 기다리며 주방 조리대를 짚고 했어요. 운동복도 필요 없죠!"</p>
+<div class="flex items-center gap-3 mt-2">
+<div class="w-6 h-6 rounded-full bg-on-primary-container text-primary-container flex items-center justify-center text-[10px]">
+                        SC
+                    </div>
+<p class="font-label-sm text-label-sm">Sarah Chen</p>
+</div>
+</article>
+</div>
+<!-- Empty State Prompt -->
+<section class="mt-12 py-12 text-center bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="celebration">celebration</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">이제 당신의 차례예요!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[300px] mx-auto mb-6">오늘 어떤 작은 승리를 이루셨나요? 어떤 승리도 작지 않습니다.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md text-label-md shadow-md hover:opacity-90 transition-all active:scale-95">나의 작은 승리 공유하기</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container-lowest shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="index.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">오늘</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="5_habit_add_habit.html">
+<span class="material-symbols-outlined" data-icon="psychology_alt">psychology_alt</span>
+<span class="font-label-sm text-label-sm">만들기</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="2_habit_progress.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">기록</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all duration-150 ease-out scale-95" href="1_habit_feed.html">
+<span class="material-symbols-outlined filled-icon" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-sm text-label-sm">피드</span>
+</a>
+</nav>
+
+
+</body></html>

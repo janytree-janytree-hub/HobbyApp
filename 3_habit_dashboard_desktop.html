@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#713900",
+                    "primary-container": "#76c893",
+                    "background": "#f8f9ff",
+                    "secondary": "#006b56",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#92f5d6",
+                    "on-primary-container": "#00532e",
+                    "surface-container": "#e5eeff",
+                    "on-surface": "#0b1c30",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed": "#a1f5bc",
+                    "on-secondary-fixed": "#002018",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "on-background": "#0b1c30",
+                    "outline": "#6f7a70",
+                    "tertiary-fixed-dim": "#ffb780",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed": "#00210f",
+                    "secondary-container": "#92f5d6",
+                    "on-secondary-fixed-variant": "#005140",
+                    "primary": "#126c40",
+                    "on-surface-variant": "#3f4941",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#00725b",
+                    "outline-variant": "#bfc9be",
+                    "surface-container-low": "#eff4ff",
+                    "surface-dim": "#cbdbf5",
+                    "inverse-primary": "#85d8a2",
+                    "tertiary-fixed": "#ffdcc4",
+                    "tertiary": "#8e4e14",
+                    "secondary-fixed-dim": "#75d8bb",
+                    "surface-tint": "#126c40",
+                    "on-primary-fixed-variant": "#00522d",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#f7a463",
+                    "primary-fixed-dim": "#85d8a2",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed": "#2f1400",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "max-width-content": "800px",
+                    "margin-desktop": "auto",
+                    "base-unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-surface-container-low shadow-[20px_0_20px_rgba(0,0,0,0.04)] flex flex-col p-6 z-50">
+<div class="mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">MicroHabit</h1>
+<p class="text-label-sm text-on-surface-variant">Small Wins Today</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-md text-body-md">Today</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-body-md text-body-md">Build</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-body-md text-body-md">Progress</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-md text-body-md">Feed</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-label-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            New Habit
+        </button>
+<div class="mt-6 flex items-center gap-3 px-2">
+<img alt="User profile photo" class="w-10 h-10 rounded-full bg-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSfFWzk9oZuJA4Bm_U5OJImkU2AEm0QMptp7_BjLfqHuJQFKey4OqOuDup7z6kzHuhz4HnpCD_Muu3Xhn-vHovn1wyo2GcSdKeBIflxe_UkbsVOQbe7rNnxSLu9PA4y4CusxgQTgCNo4mAtrOxYKG2i1P82UfIx4ryzJt8qmKPcRXTXOQJGb0NfNPvCnGIW7U4seSQf46Bynny1caSyogjl5NC64hl5Inook-ITFxnVb1YBkNuWLPXZCz8ZGro2J_sQUD0rFWbvLla">
+<div>
+<p class="font-label-md text-on-surface">Jany</p>
+<p class="text-label-sm text-on-surface-variant">Free Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col">
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface w-full h-16 px-gutter flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">좋은 아침이에요, Jany님!</h2>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-label-md w-64 focus:ring-2 focus:ring-primary/20" placeholder="검색하기..." type="text">
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<div class="max-w-content mx-auto w-full py-10 px-gutter flex flex-col gap-10">
+<section>
+<p class="font-body-lg text-body-lg text-on-surface-variant">오늘도 작은 한 걸음을 내디뎌 봐요.</p>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Daily Micro-actions -->
+<div class="md:col-span-7 flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">오늘의 작은 행동들</h3>
+<div class="space-y-4">
+<!-- Card 1: Completed -->
+<div class="bg-primary-container/10 p-6 rounded-lg shadow-[0_20px_20px_rgba(15,23,42,0.04)] flex items-center justify-between border border-primary/10 transition-all">
+<div class="flex flex-col">
+<span class="text-label-sm text-primary font-bold mb-1">자고 일어난 직후에</span>
+<h4 class="font-headline-md text-headline-md text-on-surface-variant line-through opacity-70">팔굽혀펴기 1개 하기</h4>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="check" data-weight="fill">check</span>
+</div>
+</div>
+<!-- Card 2: Parent Group "물 마시기" -->
+<div class="flex flex-col gap-1">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_20px_20px_rgba(15,23,42,0.04)] flex items-center justify-between hover:shadow-[0_20px_30px_rgba(15,23,42,0.08)] transition-all z-10 relative">
+<div class="flex flex-col">
+<span class="text-label-sm text-secondary font-bold mb-1">식사 전후로</span>
+<div class="flex items-center gap-3">
+<h4 class="font-headline-md text-headline-md text-on-surface">물 마시기</h4>
+<span class="px-2 py-0.5 bg-secondary-container/30 text-secondary text-[11px] font-bold rounded-full">1 / 3 완료</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-secondary/20 flex items-center justify-center text-secondary relative overflow-hidden">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-opacity="0.1" stroke-width="3"></circle>
+<circle cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="66" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="text-[10px] font-bold">33%</span>
+</div>
+</div>
+<!-- Hierarchical Sub-tasks -->
+<div class="ml-8 relative flex flex-col gap-2 pt-2">
+<!-- Vertical Line -->
+<div class="absolute left-[-18px] top-[-20px] bottom-6 w-0.5 bg-outline-variant/40 rounded-full"></div>
+<!-- Subtask 1 -->
+<div class="relative flex items-center justify-between bg-surface-container-lowest/60 p-4 rounded-lg border border-outline-variant/10">
+<div class="absolute left-[-18px] top-1/2 w-4 h-0.5 bg-outline-variant/40"></div>
+<span class="font-label-md text-on-surface">아침에 1잔</span>
+<button class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center text-transparent hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Subtask 2 (Completed Example) -->
+<div class="relative flex items-center justify-between bg-primary-container/5 p-4 rounded-lg border border-primary/10">
+<div class="absolute left-[-18px] top-1/2 w-4 h-0.5 bg-outline-variant/40"></div>
+<span class="font-label-md text-on-surface-variant line-through opacity-70">점심에 1잔</span>
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</div>
+</div>
+<!-- Subtask 3 -->
+<div class="relative flex items-center justify-between bg-surface-container-lowest/60 p-4 rounded-lg border border-outline-variant/10">
+<div class="absolute left-[-18px] top-1/2 w-4 h-0.5 bg-outline-variant/40"></div>
+<span class="font-label-md text-on-surface">자기전에 1잔</span>
+<button class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center text-transparent hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_20px_20px_rgba(15,23,42,0.04)] flex items-center justify-between hover:shadow-[0_20px_30px_rgba(15,23,42,0.08)] transition-all">
+<div class="flex flex-col">
+<span class="text-label-sm text-tertiary font-bold mb-1">침대에 눕기 전에</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">1페이지 읽기</h4>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-transparent hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="md:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-[0_20px_20px_rgba(15,23,42,0.04)] text-center flex flex-col items-center">
+<h3 class="font-label-md text-on-surface-variant mb-6">Progress Overview</h3>
+<div class="relative w-40 h-40 flex items-center justify-center mb-6">
+<svg class="w-full h-full">
+<circle class="text-primary/10" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-primary progress-ring__circle" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="149" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg text-headline-lg text-primary">66%</span>
+<span class="text-label-sm text-on-surface-variant">완료</span>
+</div>
+</div>
+<div class="w-full grid grid-cols-2 gap-4 mt-2">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="material-symbols-outlined text-tertiary mb-1" data-icon="local_fire_department" data-weight="fill">local_fire_department</span>
+<p class="font-headline-md text-headline-md text-on-surface">5일</p>
+<p class="text-label-sm text-on-surface-variant">연속</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-1" data-icon="pending_actions">pending_actions</span>
+<p class="font-headline-md text-headline-md text-on-surface">2개</p>
+<p class="text-label-sm text-on-surface-variant">남음</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_20px_20px_rgba(15,23,42,0.04)]">
+<h3 class="font-label-md text-on-surface mb-4">내 업적</h3>
+<div class="flex justify-between">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Sprout</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Hydrated</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-30 grayscale">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="forest">forest</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Forest</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="relative overflow-hidden rounded-xl bg-surface-container-highest min-h-[240px] flex items-center p-12 group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A serene morning scene featuring a single green plant seedling growing through soft, fertile soil. The image is bathed in golden, ethereal morning light with a dreamy, soft-focus background of a peaceful garden." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhhRvWhkM3g55GTJV9suWafYOdCnOxKOH-z74Kj4bKJYkr3zjNYO-80syrrBb8O1ViBiJU87PY9W8QQ5IjP1QoYijXwY8tCg5bYNDEiqVhpMwb2rO5sIOg48ZKoV1UK_WTvGh04HggBjLX3-TI76vc6MVpq6bLqGuBDL64UQuEYTghyBwplPtwhsYZFjDhMhzHxZmqzNQmxM9OpCtE8Mr969lXQVW6aTymGQrbRGr-VUMp4iP1y_wnmyY3o5o4MFr6J2xnWrQPde56">
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-highest via-surface-container-highest/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-md">
+<span class="material-symbols-outlined text-primary mb-4 text-4xl" data-icon="format_quote">format_quote</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4 leading-tight">작은 행동이 반복되면<br>삶의 기적이 됩니다.</h3>
+<p class="text-body-md text-on-surface-variant">- MicroHabit Nudge</p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

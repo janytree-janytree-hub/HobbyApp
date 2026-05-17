@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#002018",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#00522d",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#76c893",
+                    "inverse-primary": "#85d8a2",
+                    "on-surface": "#0b1c30",
+                    "secondary-fixed-dim": "#75d8bb",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#126c40",
+                    "on-primary-fixed": "#00210f",
+                    "tertiary": "#8e4e14",
+                    "on-secondary-fixed-variant": "#005140",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary": "#006b56",
+                    "surface-container-high": "#dce9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-container": "#00532e",
+                    "primary": "#126c40",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "tertiary-container": "#f7a463",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#713900",
+                    "primary-fixed": "#a1f5bc",
+                    "surface-variant": "#d3e4fe",
+                    "on-surface-variant": "#3f4941",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "background": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-container": "#92f5d6",
+                    "outline": "#6f7a70",
+                    "on-tertiary-fixed": "#2f1400",
+                    "tertiary-fixed-dim": "#ffb780",
+                    "primary-fixed-dim": "#85d8a2",
+                    "tertiary-fixed": "#ffdcc4",
+                    "secondary-fixed": "#92f5d6",
+                    "on-secondary-container": "#00725b",
+                    "outline-variant": "#bfc9be",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base-unit": "8px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "auto",
+                    "gutter": "24px",
+                    "max-width-content": "800px"
+            },
+            "fontFamily": {
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .habit-heatmap-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+      }
+      .heatmap-cell {
+        aspect-ratio: 1/1;
+        border-radius: 4px;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-background">
+<div class="flex justify-between items-center px-margin-mobile py-4 max-w-800 mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, minimalist studio portrait of a friendly young man with soft natural lighting against a pale blue background. The style is modern and professional, reflecting a nurturing and optimistic personality. The image uses a soft-focus aesthetic consistent with high-end wellness and productivity application interfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCecE9V0MJdKhEHTGj3PfNDQmX_v8oNFprNwud2J3DqUokTdR8KG9IFIjeQWvdJrt-GUg0_jMO69hQ_BSnovTUL_swgje986PyNmn_Qr_GeKB0daLzIWjvKVEhC5Uno-0_EXu2JTfiitQ-IMjNFA7i6sMbfnMSD958GVvfr0xD6Y-4WkT2eD5m48twwVb9f6yS2Ag4F7Tr53ee_xTHIwKcnXOmWZ-Nb5AmgG-K2vKHyvwsWp5LMFElHxrMtEtXu8NuFdTqFPrIOW-YX">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">MicroHabit</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 scale-98 transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-800 mx-auto px-margin-mobile pt-6 space-y-8">
+<!-- Welcome / Title Section -->
+<section>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">당신의 성장 여정</h2>
+<p class="text-on-surface-variant mt-1">꾸준함이 변화의 비결입니다.</p>
+</section>
+<!-- GitHub Style Heatmap -->
+<section class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_20px_40px_rgba(0,0,0,0.04)] border border-outline-variant/20">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">마일스톤</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">최근 12주간의 일일 성공 기록</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-primary">342</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant">총 342회 승리</p>
+</div>
+</div>
+<div class="habit-heatmap-grid mb-4">
+<!-- Rendering 12 columns of 7 days -->
+<script>
+                    const colors = ['bg-surface-container-high', 'bg-primary-container/40', 'bg-primary-container/70', 'bg-primary'];
+                    let html = '';
+                    for(let i=0; i < 84; i++) {
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        html += `<div class="heatmap-cell ${randomColor}"></div>`;
+                    }
+                    document.write(html);
+                </script><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/70"></div><div class="heatmap-cell bg-primary"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-primary-container/40"></div><div class="heatmap-cell bg-surface-container-high"></div><div class="heatmap-cell bg-primary-container/70"></div>
+</div>
+<div class="flex items-center justify-end gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span class="">적음</span>
+<div class="w-3 h-3 rounded-sm bg-surface-container-high"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container/40"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container/70"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span class="">많음</span>
+</div>
+</section>
+<!-- Habit Streaks - Line Chart Visualization -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Habit 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary font-bold">건강</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mt-1">아침 물 한 잔</h4>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm">12일 연속</div>
+</div>
+<!-- Visual Placeholder for Line Chart -->
+<div class="h-24 w-full flex items-end gap-1 px-1">
+<div class="w-full bg-secondary/10 h-12 rounded-t-sm relative group overflow-hidden">
+<div class="absolute bottom-0 w-full bg-secondary h-[40%]"></div>
+</div>
+<div class="w-full bg-secondary/10 h-16 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-secondary h-[60%]"></div>
+</div>
+<div class="w-full bg-secondary/10 h-20 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-secondary h-[80%]"></div>
+</div>
+<div class="w-full bg-secondary/10 h-14 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-secondary h-[50%]"></div>
+</div>
+<div class="w-full bg-secondary/10 h-24 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-secondary h-[100%]"></div>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-4 text-center">일관성: 94%</p>
+</div>
+<!-- Habit 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-tertiary font-bold">마음가짐</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mt-1">책 읽기</h4>
+</div>
+<div class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-label-sm font-label-sm">5일 연속</div>
+</div>
+<!-- Visual Placeholder for Line Chart -->
+<div class="h-24 w-full flex items-end gap-1 px-1">
+<div class="w-full bg-tertiary/10 h-24 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-tertiary h-[100%]"></div>
+</div>
+<div class="w-full bg-tertiary/10 h-12 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-tertiary h-[40%]"></div>
+</div>
+<div class="w-full bg-tertiary/10 h-8 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-tertiary h-[20%]"></div>
+</div>
+<div class="w-full bg-tertiary/10 h-16 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-tertiary h-[60%]"></div>
+</div>
+<div class="w-full bg-tertiary/10 h-20 rounded-t-sm relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-tertiary h-[85%]"></div>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-4 text-center">일관성: 78%</p>
+</div>
+</section>
+<!-- Milestones Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">마일스톤</h3>
+<button class="text-primary text-label-md font-label-md">갤러리 보기</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Badge 1: Seed -->
+<div class="flex flex-col items-center p-4 bg-surface-container-low rounded-lg text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">씨앗 심는 사람</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">첫 습관 생성</p>
+</div>
+<!-- Badge 2: Streak -->
+<div class="flex flex-col items-center p-4 bg-surface-container-low rounded-lg text-center">
+<div class="w-16 h-16 bg-tertiary-fixed rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: &quot;FILL&quot; 1;">local_fire_department</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">7일간의 작은 연속</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">꾸준함의 영웅</p>
+</div>
+<!-- Badge 3: Sprout -->
+<div class="flex flex-col items-center p-4 bg-surface-container-low rounded-lg text-center opacity-40">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface-variant">nature</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">작은 새싹</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">총 30일 승리</p>
+</div>
+<!-- Badge 4: Social -->
+<div class="flex flex-col items-center p-4 bg-surface-container-low rounded-lg text-center">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: &quot;FILL&quot; 1;">groups</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">다정한 격려자</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">친구 5명 응원함</p>
+</div>
+</div>
+</section>
+<!-- Reflection Prompt (Bento style card) -->
+<section class="bg-primary text-on-primary rounded-lg p-8 flex flex-col md:flex-row items-center gap-6">
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md mb-2">당신의 승리를 되돌아보세요</h3>
+<p class="font-body-md text-body-md opacity-90">이번 주에 15개의 작은 행동을 완료했습니다. 자신과의 약속을 지키는 사람이 된 기분은 어떤가요?</p>
+<button class="mt-6 bg-primary-fixed text-on-primary-fixed px-6 py-3 rounded-full font-label-md text-label-md hover:bg-white transition-colors">작은 노트 작성하기</button>
+</div>
+<div class="w-full md:w-1/3 aspect-square rounded-lg overflow-hidden bg-primary-container">
+<img alt="Journaling" class="w-full h-full object-cover mix-blend-overlay" data-alt="A tranquil overhead shot of a clean white journal and a fine-line pen on a light wooden desk, surrounded by a small succulent plant and a soft green ceramic mug. The lighting is diffused and bright, creating an atmosphere of calm morning reflection. The overall visual style is minimalist and high-end, focusing on the simplicity of the habit-forming process." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn4vT9FFa2GeZazqfhRRAAkQo6dQ0Lgjf8VTdQ8S3eaOChDTO8B31berRXH-snG9jwjU22ce7wSYLQccvyMnroDq3Tl2Eb89xhZhWNdtjjjZiL6y2X-flNgnbVuZ1wNQYhUZRdFuHka3LGerBppUrzbogjKB6xF4S1JWh3h0G7zlabq7JqMTFTw1wCryVo8URcuJo7T_zk_lZ2skOx8ovypwCSGRPAzSeJkc8yY2iG7Kbd1jWIrW-3IYzoxS0UMxGlQ8QoHK8YYQj0">
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-lg">
+<div class="flex justify-around items-center px-4 pb-6 pt-2 max-w-800 mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="index.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">오늘</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="5_habit_add_habit.html">
+<span class="material-symbols-outlined">psychology_alt</span>
+<span class="font-label-sm text-label-sm mt-1">만들기</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1 transition-all duration-150 ease-out" href="2_habit_progress.html">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">기록</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150 ease-out scale-95" href="1_habit_feed.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm mt-1">피드</span>
+</a>
+</div>
+</nav>
+
+
+
+
+</body></html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002018",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#00522d",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#76c893",
+                        "inverse-primary": "#85d8a2",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#75d8bb",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#126c40",
+                        "on-primary-fixed": "#00210f",
+                        "tertiary": "#8e4e14",
+                        "on-secondary-fixed-variant": "#005140",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#006b56",
+                        "surface-container-high": "#dce9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-container": "#00532e",
+                        "primary": "#126c40",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "tertiary-container": "#f7a463",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#713900",
+                        "primary-fixed": "#a1f5bc",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#3f4941",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#6f3800",
+                        "background": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-container": "#92f5d6",
+                        "outline": "#6f7a70",
+                        "on-tertiary-fixed": "#2f1400",
+                        "tertiary-fixed-dim": "#ffb780",
+                        "primary-fixed-dim": "#85d8a2",
+                        "tertiary-fixed": "#ffdcc4",
+                        "secondary-fixed": "#92f5d6",
+                        "on-secondary-container": "#00725b",
+                        "outline-variant": "#bfc9be",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base-unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "auto",
+                        "gutter": "24px",
+                        "max-width-content": "800px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .habit-card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background dark:bg-background">
+<div class="flex justify-between items-center px-margin-mobile py-4 max-w-max-width-content mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional and friendly headshot of a person with a warm smile, set against a soft, out-of-focus interior background. The lighting is natural and bright, following a clean, light-mode aesthetic. The individual has a modern look, conveying a sense of approachability and calm confidence, perfectly aligned with a nurturing wellness application style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeBluUq9rVsO_mxFSECAV8anSgp11jH4U-AIY5i0mU1jwpnUOXgmrh_JcWs_Hir_jMfXoYu3jqIzEyUoyDiGeLerSOcoj_0M_u6C_K2w0BRYaEXtdyxW4qGaf2MlHHjwVjNh7A8heFxiFtdSkjngO-iTWFulgHIXgDum2B3fVG9VzlEsysfYlZirT0Y09LlHF-3LjTTPJ26KoX49XCm_Hrc4IeZl0UBCBa9tzWOwMEjaVqCLyVAdZpuSS_DG9Lo7B3aHyw0qHiOuCT">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">MicroHabit</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 scale-98 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-max-width-content mx-auto px-margin-mobile mt-4 space-y-8">
+<!-- Welcome Section & Progress Ring -->
+<section class="flex flex-col items-center text-center space-y-6">
+<div class="space-y-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">좋은 아침이에요, Jany님!</h2>
+<p class="text-on-surface-variant font-body-md">오늘도 작은 한 걸음을 내디뎌 봐요.</p>
+</div>
+<!-- Progress Ring Bento Style -->
+<div class="w-full bg-surface-container-lowest habit-card-shadow p-8 rounded-lg flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+</div>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Background Circle -->
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-primary-fixed-dim/30" cx="96" cy="96" fill="transparent" r="84" stroke="currentColor" stroke-width="12"></circle>
+<!-- Progress Circle -->
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="84" stroke="currentColor" stroke-dasharray="527" stroke-dashoffset="175" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-primary">66%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">완료</span>
+</div>
+</div>
+<div class="mt-6 flex gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md text-on-surface">5일 연속</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-tertiary-fixed rounded-full">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="emoji_events">emoji_events</span>
+<span class="font-label-md text-label-md text-on-tertiary-container">2개 남음</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tiny Actions List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">작은 행동들</h3>
+<span class="font-label-md text-label-md text-primary">전체 보기</span>
+</div>
+<!-- Habit Card 1 -->
+<div class="group habit-card-shadow bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between border-l-4 border-primary transition-all duration-200 hover:translate-y-[-2px]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-on-surface">기지게 크게 피고&nbsp;<div class="">간단한 체조 5분간 하기</div></h4>
+<p class="text-on-surface-variant text-label-md">자고 일어난 직후에</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary" data-icon="check">check</span>
+</button>
+</div>
+<!-- Habit Card 2 (Completed) -->
+<div class="habit-card-shadow bg-surface-container-lowest rounded-lg border-l-4 border-primary overflow-hidden">
+<!-- Parent Item -->
+<div class="p-5 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-on-surface">물 마시기</h4>
+<p class="text-primary font-label-sm">1/3 완료</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Sub-actions -->
+<div class="bg-surface-container-low/30 border-t border-outline-variant/20">
+<!-- Sub-action 1 (Completed) -->
+<div class="pl-16 pr-5 py-3 flex items-center justify-between border-b border-outline-variant/10">
+<span class="text-body-md text-on-surface-variant">아침에 1잔</span>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]" data-icon="check">check</span>
+</div>
+</div>
+<!-- Sub-action 2 -->
+<div class="pl-16 pr-5 py-3 flex items-center justify-between border-b border-outline-variant/10">
+<span class="text-body-md text-on-surface">점심에 1잔</span>
+<button class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+<!-- Sub-action 3 -->
+<div class="pl-16 pr-5 py-3 flex items-center justify-between">
+<span class="text-body-md text-on-surface">자기전에 1잔</span>
+<button class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Habit Card 3 -->
+<div class="group habit-card-shadow bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between border-l-4 border-tertiary transition-all duration-200 hover:translate-y-[-2px]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-on-surface">50페이지읽기</h4>
+<p class="text-on-surface-variant text-label-md">밤에 잠들기 전에</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center group-hover:border-tertiary transition-colors">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary" data-icon="check">check</span>
+</button>
+</div>
+<!-- Empty State / Motivation -->
+<div class="pt-8 pb-4 text-center space-y-4">
+<div class="mx-auto w-32 h-32 opacity-20">
+<img alt="Minimalist Growth" class="w-full h-full object-contain grayscale" data-alt="A minimalist and artistic representation of a single small sprout emerging from soft, pale soil. The composition is extremely clean with a vast amount of whitespace, emphasizing simplicity and new beginnings. The lighting is high-key and airy, using a pastel color palette of sage green and soft cream. The aesthetic is serene, optimistic, and modern, fitting a high-end wellness brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoxOjrRV6b3AFr4lfJFr2SGHNolRGeGaNXKtMmsaOihyvKfAevUWtv40alk0vjnhDWkzZG_Iaa9oD1GGqmwEibXKwnBaBdrooU4KKDwP0yJFvZALf7oQG5GvY0DV9lzEdlPesaRCibgzIcITQvG2BEaPJW3KMgJGWEB_QqKC1-t4inBK1Vi-DYMR24WAqmnVQlMs0iRLU6DL7CrOiYtgxz0LZwYH2gHGTNLCfK-SDKmvIiAYQaQi3FwuXa0s880kby7pee_VDwfEof">
+</div>
+<p class="text-on-surface-variant font-label-md italic">"작은 행동들이 수백만 명에 의해 반복될 때,&nbsp;</p><div class="">세상을 바꿀 수 있습니다."</div><p></p>
+</div>
+</section>
+</main>
+<!-- FAB (Contextual for Dashboard) -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-primary text-white rounded-xl shadow-lg flex items-center justify-center scale-95 transition-all duration-150 active:scale-90 z-50">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 rounded-t-lg">
+<!-- Active: Today -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1 scale-95 transition-all duration-150 ease-out" href="index.html">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: &quot;FILL&quot; 1;">calendar_today</span>
+<span class="font-label-sm text-label-sm">오늘</span>
+</a>
+<!-- Inactive: Build -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 transition-all duration-150 ease-out" href="5_habit_add_habit.html">
+<span class="material-symbols-outlined" data-icon="psychology_alt">psychology_alt</span>
+<span class="font-label-sm text-label-sm">만들기</span>
+</a>
+<!-- Inactive: Progress -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 transition-all duration-150 ease-out" href="2_habit_progress.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">기록</span>
+</a>
+<!-- Inactive: Feed -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 transition-all duration-150 ease-out" href="1_habit_feed.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm">피드</span>
+</a>
+</nav>
+</body></html>
